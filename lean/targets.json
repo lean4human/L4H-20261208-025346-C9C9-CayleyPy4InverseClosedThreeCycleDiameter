@@ -9,5 +9,76 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-025346-C9C9-CayleyPy4InverseClosedThreeCycleDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N$ and $L$ be integers with $N>3$ and $2\\le L\\le N$. Consider the Schreier coset graph $G$ of $S_N/(S_L\\times S_{N-L})$ on binary words of length $N$ with exactly $L$ zeros and $N-L$ ones. One move applies the cycle $(i,i+1,i+2)$ or its inverse, for any zero-based index $0\\le i\\le N-3$. Thus the three entries $(a,b,c)$ in that window can become $(b,c,a)$ or $(c,a,b)$, with all other entries fixed.\n\nLet $v_0=0^L1^{N-L}$ be the central state and let $d_G(x,y)$ be the shortest number of moves from $x$ to $y$. Prove that\n$$\n\\operatorname{ecc}_G(v_0)=\\max_{y\\in V(G)}d_G(v_0,y)\n=\\operatorname{diam}(G)=\\max_{x,y\\in V(G)}d_G(x,y)\n=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil .\n$$",
+          "title": "CayleyPy-4 Conjecture 16 for inverse-closed consecutive 3-cycles in Schreier coset graphs",
+          "value": "The formula gives the exact worst-case number of local rotations needed to transform one fixed-weight binary word into another. The sorted word and its reversal realize the same bound measured from the central state and over all pairs."
+        },
+        "zh": {
+          "statement": "设 $N,L$ 为整数，满足 $N>3$ 且 $2\\le L\\le N$。考虑 $S_N/(S_L\\times S_{N-L})$ 的施赖尔陪集图 $G$。其顶点是长度为 $N$、恰含 $L$ 个 $0$ 和 $N-L$ 个 $1$ 的二进制词。位置从 $0$ 编号。每一步可在任意 $0\\le i\\le N-3$ 处施加循环 $(i,i+1,i+2)$ 或其逆循环，即把窗口中的 $(a,b,c)$ 变成 $(b,c,a)$ 或 $(c,a,b)$，其余位置保持原值。\n\n令中央状态 $v_0=0^L1^{N-L}$，以 $d_G(x,y)$ 表示从 $x$ 到 $y$ 的最少步数。证明\n$$\n\\operatorname{ecc}_G(v_0)=\\max_{y\\in V(G)}d_G(v_0,y)\n=\\operatorname{diam}(G)=\\max_{x,y\\in V(G)}d_G(x,y)\n=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil .\n$$",
+          "title": "CayleyPy-4 猜想 16 的逆闭连续三循环施赖尔陪集图直径",
+          "value": "该公式给出把一个固定重量二进制词变成另一个所需局部旋转次数的精确最坏值。排序词及其反序词之间的距离同时达到中央状态离心率与全图直径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Chervov",
+          "F. Levkovich-Maslyuk",
+          "A. Smolensky",
+          "F. Khafizov",
+          "I. Kiselev",
+          "D. Melnikov",
+          "I. Koltsov",
+          "S. Kudashev",
+          "D. Shiltsov",
+          "M. Obozov",
+          "S. Krymskii",
+          "V. Kirova",
+          "E.V. Konstantinova",
+          "A. Soibelman",
+          "S. Galkin",
+          "L. Grunwald",
+          "A. Kotov",
+          "A. Alexandrov",
+          "S. Lytkin",
+          "D. Fedoriaka",
+          "A. Chevychelov",
+          "Z. Kogan",
+          "A. Natyrova",
+          "L. Cheldieva",
+          "O. Nikitina",
+          "S. Fironov",
+          "A. Vakhrushev",
+          "A. Lukyanenko",
+          "V. Ilin",
+          "D. Gorodkov",
+          "N. Bogachev",
+          "I. Gaiur",
+          "M. Zaitsev",
+          "F. Petrov",
+          "L. Petrov",
+          "T. Gaintseva",
+          "A. Gavrilova",
+          "M. N. Smirnov",
+          "N. Kalinin",
+          "A. Khan",
+          "K. Jung",
+          "H. Mousset",
+          "H. Isambert",
+          "O. Debeaupuis"
+        ],
+        "locator": "§8.8, Conjecture 16, inverse-closed k = 3 clause (p. 74). Consecutive generators in §8.1 (p. 55) and eccentricity in §10.1 (p. 123).",
+        "path": "README.md",
+        "prior_credit": "Chervov and coauthors pose the clause in the cited preprint. TrureTuring’s pinned result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 proves both the central eccentricity and the all-pairs diameter formulas throughout the stated range.",
+        "revision": "de9fd9f17d12b6f21b9727590f3f99cc302b10bf",
+        "sha256": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270"
+      },
+      "state": "preparing",
+      "target_digest": "041523687a5a402b1d93751b97e59944852353d1ab970fb94d6272e77f8e95b6"
+    }
+  }
 }
