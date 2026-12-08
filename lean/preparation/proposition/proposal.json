@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ and $L$ be integers with $N>3$ and $2\\le L\\le N$.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ L N : ℕ, 2 ≤ L → L ≤ N → 3 < N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One move applies the cycle $(i,i+1,i+2)$ or its inverse, for any zero-based index $0\\le i\\le N-3$.",
+      "id": "vertices-and-moves",
+      "lean_fragment": "∃ i, i + 3 ≤ x.length ∧ (y = cayleyPy4RotateLeft i x ∨ y = cayleyPy4RotateRight i x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{ecc}_G(v_0)=\\max_{y\\in V(G)}d_G(v_0,y)",
+      "id": "central-eccentricity",
+      "lean_fragment": "cayleyPy4Eccentricity L N = (L * (N - L) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\operatorname{diam}(G)=\\max_{x,y\\in V(G)}d_G(x,y)",
+      "id": "all-pairs-diameter",
+      "lean_fragment": "cayleyPy4Diameter L N = (L * (N - L) + 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de9fd9f17d12b6f21b9727590f3f99cc302b10bf",
+  "reading": {
+    "en": {
+      "contribution": "The target determines the worst-case number of window rotations from the central word and between arbitrary fixed-weight binary words. The central word and its reversal attain both bounds.",
+      "credit": "A. Chervov and coauthors pose the k = 3 clause in CayleyPy-4, arXiv:2603.22195v1, §8.8, p. 74. TrureTuring proves the two distance formulas in ShrunkenGrassmannianThreeCycleDiameter.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "motivation": "CayleyPy-4 predicts that consecutive 3-cycles halve the adjacent-swap diameter L(N−L), with an exact ceiling in the inverse-closed case.",
+      "statement": "Let $N$ and $L$ be integers with $N>3$ and $2\\le L\\le N$. Consider the Schreier coset graph $G$ of $S_N/(S_L\\times S_{N-L})$ on binary words of length $N$ with exactly $L$ zeros and $N-L$ ones. One move applies the cycle $(i,i+1,i+2)$ or its inverse, for any zero-based index $0\\le i\\le N-3$. Thus the three entries $(a,b,c)$ in that window can become $(b,c,a)$ or $(c,a,b)$, with all other entries fixed.\n\nLet $v_0=0^L1^{N-L}$ be the central state and let $d_G(x,y)$ be the shortest number of moves from $x$ to $y$. Prove that\n$$\n\\operatorname{ecc}_G(v_0)=\\max_{y\\in V(G)}d_G(v_0,y)\n=\\operatorname{diam}(G)=\\max_{x,y\\in V(G)}d_G(x,y)\n=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil .\n$$",
+      "title": "CayleyPy-4 Conjecture 16 for inverse-closed consecutive 3-cycles in Schreier coset graphs"
+    },
+    "zh": {
+      "contribution": "此题确定从中央词出发和任意两个固定重量二进制词之间所需的最多旋转步数。中央词与其反序词之间的距离同时达到这两个上界。",
+      "credit": "A. Chervov 等在 CayleyPy-4（arXiv:2603.22195v1）第 8.8 节第 74 页提出 k = 3 条款。TrureTuring 在固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 ShrunkenGrassmannianThreeCycleDiameter.result 中证明两个距离公式。",
+      "motivation": "CayleyPy-4 猜测，允许连续三循环及其逆循环时，图直径等于相邻交换直径 L(N−L) 的一半向上取整。",
+      "statement": "设 $N,L$ 为整数，满足 $N>3$ 且 $2\\le L\\le N$。考虑 $S_N/(S_L\\times S_{N-L})$ 的施赖尔陪集图 $G$。其顶点是长度为 $N$、恰含 $L$ 个 $0$ 和 $N-L$ 个 $1$ 的二进制词。位置从 $0$ 编号。每一步可在任意 $0\\le i\\le N-3$ 处施加循环 $(i,i+1,i+2)$ 或其逆循环，即把窗口中的 $(a,b,c)$ 变成 $(b,c,a)$ 或 $(c,a,b)$，其余位置保持原值。\n\n令中央状态 $v_0=0^L1^{N-L}$，以 $d_G(x,y)$ 表示从 $x$ 到 $y$ 的最少步数。证明\n$$\n\\operatorname{ecc}_G(v_0)=\\max_{y\\in V(G)}d_G(v_0,y)\n=\\operatorname{diam}(G)=\\max_{x,y\\in V(G)}d_G(x,y)\n=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil .\n$$",
+      "title": "CayleyPy-4 猜想 16 的逆闭连续三循环施赖尔陪集图直径"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-025346-C9C9-CayleyPy4InverseClosedThreeCycleDiameter",
+  "review_scope": {
+    "boundary_cases": "L = N gives both distances zero. At N = 4, L = 2 gives the even numerator 4 and L = 3 gives the odd numerator 3. Both lead to the expected bound two.",
+    "correspondence": {
+      "conclusion": "The central eccentricity and all-pairs diameter each equal the ceiling of L(N−L)/2, encoded by natural division (L * (N - L) + 1) / 2.",
+      "correspondence": "The Lean vertices and steps realize the coset action on binary words. The steps preserve both length and weight. Finite all-pairs reachability makes the two least uniform bounds equal to their respective maxima of shortest-path distances.",
+      "definitions": "Sections 8.1 and 8.8 give the consecutive generators and binary-word graph with central state 0^L 1^(N−L). Section 10.1 Definition 4 gives eccentricity. Lean uses List Bool and minimum uniform path-length bounds.",
+      "hypotheses": "The source takes N > k. Here k = 3, L ≥ 2 and L ≤ N because L is the count of zeros. Every window stays within the word and admits both rotations.",
+      "reviewer": "site-review-4gmoZO5CehcdKsTPk6vqCs5vqYQhNkeB9c5a1lrnP0g",
+      "scope": "Read the k = 3 clause on 2 ≤ L ≤ N and N > 3. The original wording marks the lower threshold with a question mark. The target includes both readings of D(L,N) and the singleton L = N.",
+      "source_statement": "CayleyPy-4 v1, §8.8 p. 74, Conjecture 16 gives D(L,N) = ⌈L(N−L)/2⌉ for inverse-closed consecutive 3-cycles “from L ≥ 2(?)”."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Bool.Count and Mathlib.Order.Lattice.Nat on Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The standalone proof adapter imports the fixed TrureTuring module.",
+    "domains": "Natural lengths N and zero counts L, length-N Boolean words with L false entries, and natural move bounds m.",
+    "nonvacuity": "The central word is a vertex for every permitted parameter pair. The all-pairs bound supplies connectivity. The centre-to-reversal distance attains the bound, including zero for the singleton.",
+    "preparer": "site-publication-de9fd9f17d12b6f21b9727590f3f99cc302b10bf",
+    "reviewer": "site-review-4gmoZO5CehcdKsTPk6vqCs5vqYQhNkeB9c5a1lrnP0g",
+    "source_sha256": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270",
+    "target_digest": "041523687a5a402b1d93751b97e59944852353d1ab970fb94d6272e77f8e95b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Chervov",
+      "F. Levkovich-Maslyuk",
+      "A. Smolensky",
+      "F. Khafizov",
+      "I. Kiselev",
+      "D. Melnikov",
+      "I. Koltsov",
+      "S. Kudashev",
+      "D. Shiltsov",
+      "M. Obozov",
+      "S. Krymskii",
+      "V. Kirova",
+      "E.V. Konstantinova",
+      "A. Soibelman",
+      "S. Galkin",
+      "L. Grunwald",
+      "A. Kotov",
+      "A. Alexandrov",
+      "S. Lytkin",
+      "D. Fedoriaka",
+      "A. Chevychelov",
+      "Z. Kogan",
+      "A. Natyrova",
+      "L. Cheldieva",
+      "O. Nikitina",
+      "S. Fironov",
+      "A. Vakhrushev",
+      "A. Lukyanenko",
+      "V. Ilin",
+      "D. Gorodkov",
+      "N. Bogachev",
+      "I. Gaiur",
+      "M. Zaitsev",
+      "F. Petrov",
+      "L. Petrov",
+      "T. Gaintseva",
+      "A. Gavrilova",
+      "M. N. Smirnov",
+      "N. Kalinin",
+      "A. Khan",
+      "K. Jung",
+      "H. Mousset",
+      "H. Isambert",
+      "O. Debeaupuis"
+    ],
+    "locator": "§8.8, Conjecture 16, inverse-closed k = 3 clause (p. 74). Consecutive generators in §8.1 (p. 55) and eccentricity in §10.1 (p. 123).",
+    "path": "README.md",
+    "prior_credit": "Chervov and coauthors pose the clause in the cited preprint. TrureTuring’s pinned result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 proves both the central eccentricity and the all-pairs diameter formulas throughout the stated range.",
+    "revision": "de9fd9f17d12b6f21b9727590f3f99cc302b10bf",
+    "sha256": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270"
+  },
+  "source_digest": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270",
+  "sources": {
+    "README.md": {
+      "sha256": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Bool.Count\nimport Mathlib.Order.Lattice.Nat\n\n/-- Rotate the three-letter window at position i one place to the left. -/\ndef cayleyPy4RotateLeft (i : ℕ) (x : List Bool) : List Bool :=\n  x.take i ++ ((x.drop i).take 3).rotate 1 ++ x.drop (i + 3)\n\n/-- Rotate the same window one place to the right. -/\ndef cayleyPy4RotateRight (i : ℕ) (x : List Bool) : List Bool :=\n  x.take i ++ ((x.drop i).take 3).rotate 2 ++ x.drop (i + 3)\n\n/-- A move rotates a window contained in the word, in either direction. -/\ndef cayleyPy4Step (x y : List Bool) : Prop :=\n  ∃ i, i + 3 ≤ x.length ∧ (y = cayleyPy4RotateLeft i x ∨ y = cayleyPy4RotateRight i x)\n\n/-- Reachability from x to y in at most m moves. -/\ndef cayleyPy4Reach : ℕ → List Bool → List Bool → Prop\n  | 0, x, y => y = x\n  | m + 1, x, y => cayleyPy4Reach m x y ∨ ∃ z, cayleyPy4Reach m x z ∧ cayleyPy4Step z y\n\n/-- The vertices are words of length N with L zeros, represented by false. -/\ndef cayleyPy4Vertex (L N : ℕ) (x : List Bool) : Prop :=\n  x.length = N ∧ x.count false = L\n\n/-- The central state consists of L zeros followed by N − L ones. -/\ndef cayleyPy4Center (L N : ℕ) : List Bool :=\n  List.replicate L false ++ List.replicate (N - L) true\n\n/-- The least uniform move bound from the central state. -/\nnoncomputable def cayleyPy4Eccentricity (L N : ℕ) : ℕ :=\n  sInf {m | ∀ y, cayleyPy4Vertex L N y → cayleyPy4Reach m (cayleyPy4Center L N) y}\n\n/-- The least uniform move bound for all ordered pairs of vertices. -/\nnoncomputable def cayleyPy4Diameter (L N : ℕ) : ℕ :=\n  sInf {m | ∀ x y, cayleyPy4Vertex L N x → cayleyPy4Vertex L N y → cayleyPy4Reach m x y}\n\n/-- CayleyPy-4, Conjecture 16, inverse-closed k = 3 clause, for both distances\nused to measure the graph. Natural number division encodes the ceiling. -/\ndef wishpool_target_prop : Prop :=\n  ∀ L N : ℕ, 2 ≤ L → L ≤ N → 3 < N →\n    cayleyPy4Eccentricity L N = (L * (N - L) + 1) / 2 ∧\n    cayleyPy4Diameter L N = (L * (N - L) + 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "041523687a5a402b1d93751b97e59944852353d1ab970fb94d6272e77f8e95b6"
+  },
+  "target_id": "proposition"
+}
