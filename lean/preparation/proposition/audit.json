@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "L = 2 and N = 4 are allowed. L = N is allowed and gives a singleton. N = 3 and L = 1 lie outside the stated target.",
+      "clause": "parameter-range",
+      "conclusion": "Both distance formulas hold at every such pair with one universal quantifier per parameter.",
+      "definitions": "L counts zeros and N is the word length. N − L is nonnegative because L ≤ N.",
+      "dependencies": "Arithmetic and lists in the two pinned Mathlib imports. The target needs no upstream theorem to state the range.",
+      "hypotheses": "Section 8.1 on p. 55 supplies N > k. Section 8.8 on p. 74 prints “from L ≥ 2(?)” for k = 3. The binary word model supplies L ≤ N.",
+      "nonvacuity": "For every admissible pair the word 0^L 1^(N−L) exists and is a vertex.",
+      "quantifiers": "For every pair L, N in the stated integer range. Both parameters are nonnegative, so quantification over natural numbers is equivalent.",
+      "scope_and_credit": "The cited preprint supplies the threshold wording and standing generator condition. The fixed TrureTuring dossier specifies the same reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both windows at N = 4 are included. A rotation of three equal letters can fix the word, which leaves shortest paths unchanged.",
+      "clause": "vertices-and-moves",
+      "conclusion": "Step gives the local generators and Reach includes exactly all words obtainable within its bound.",
+      "definitions": "Vertices are Boolean words of length N with L false entries. The prefix and suffix remain fixed. List.rotate 1 and List.rotate 2 on three letters implement the two rotations.",
+      "dependencies": "The upstream Step 3 definition is definitionally equal to the frozen Step. Each rotation preserves the length and the number of zeros.",
+      "hypotheses": "For a vertex, i + 3 ≤ x.length is equivalent to 0 ≤ i ≤ N − 3. The graph includes each inverse as in §8.8.",
+      "nonvacuity": "At N = 4 and L = 2, the first window in 0011 can rotate to produce 0101 or 1001. Both retain weight.",
+      "quantifiers": "An edge exists for some natural index i and either allowed rotation. Reach quantifies over the successive words in a path of at most m moves.",
+      "scope_and_credit": "The non-wrapping generators and binary coset model are from §§8.1 and 8.8 of CayleyPy-4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton at L = N has bound zero. At L = 3 and N = 4 the numerator is odd and the result is two.",
+      "clause": "central-eccentricity",
+      "conclusion": "The natural sInf of uniform reachability bounds from the centre equals ⌈L(N−L)/2⌉. For P ≥ 0, floor((P+1)/2) is precisely that ceiling at P = L(N−L).",
+      "definitions": "The central vertex is 0^L 1^(N−L) as in §8.8. Definition 4 in §10.1 identifies its eccentricity with the maximum distance out of v₀.",
+      "dependencies": "The pinned theorem result proves the central bound. The adapter identifies the two Reach predicates by induction on m.",
+      "hypotheses": "Both rotations are allowed on each valid window, and L and N satisfy the shared range.",
+      "nonvacuity": "The vertex set is finite and contains both the centre and its reversal. The upstream proof gives a finite reachable bound and the reversal attains it.",
+      "quantifiers": "At each admissible pair, every vertex y is reached from v₀ in at most the uniform bound and a specific vertex attains that bound.",
+      "scope_and_credit": "The preprint poses the k = 3 formula and defines the statistic. TrureTuring proves the eccentricity interpretation on the frozen range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = N the only ordered pair has distance zero. At N = 4 the diameter is two for L = 2 and for L = 3.",
+      "clause": "all-pairs-diameter",
+      "conclusion": "The smallest uniform bound is the same ceiling as for eccentricity. The pinned theorem proves an upper bound for every pair and a matching lower bound for the sorted word and its reversal.",
+      "definitions": "Diameter is the least uniform bound on the distances between all vertex pairs. The recursive Reach predicate expresses paths within a bound.",
+      "dependencies": "TrureTuring proves the upper bound by induction on word length, reversing the construction in the exceptional parity cases. The inversion count provides the sharp lower bound.",
+      "hypotheses": "The same fixed-length, fixed-weight words and inverse-closed consecutive 3-cycles apply.",
+      "nonvacuity": "All vertices are connected by the all-pairs reachability proof. The nonempty finite family of distances attains its maximum.",
+      "quantifiers": "The uniform bound is taken over every ordered pair of vertices, with the central word and its reversal supplying a sharp pair.",
+      "scope_and_credit": "CayleyPy-4 §8.8 poses the inverse-closed k = 3 formula. TrureTuring’s result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 proves both readings for that clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42adb047f21f7a71a7158be4f20683077e92d345c9c1053a8f663205b0027402",
+  "repository": "lean4human/L4H-20261208-025346-C9C9-CayleyPy4InverseClosedThreeCycleDiameter",
+  "reviewer_operation": "site-review-4gmoZO5CehcdKsTPk6vqCs5vqYQhNkeB9c5a1lrnP0g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean encode all data of the independent k = 3 inverse-closed clause in §8.8, with the generator convention of §8.1 and the eccentricity definition of §10.1. The source threshold is disclosed in both languages. The clause follows on the full frozen range from the pinned theorem, which proves exact bounds for both meanings of D(L,N). The catalog entry covering the three clauses at k = 3, 4, 5 has a different proposition and can be refuted on the k = 4 clause.",
+  "source_digest": "b311db95aa325c364673d3ece58866069b87b848ad9e6e92541ed07c54c9d270",
+  "target_id": "proposition"
+}
